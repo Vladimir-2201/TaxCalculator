@@ -1,0 +1,29 @@
+        body { background: #f2f2f2; }
+
+        .wrapper {
+            background: #fff;
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .divider {
+            border-left: 1px solid #ccc;
+        }
+
+        .small-text { font-size: 14px; }
+
+        .result { font-weight: 600; }
+
+        .center-block {
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .divider {
+                border-left: none;
+                border-top: 1px solid #ccc;
+                margin-top: 20px;
+                padding-top: 20px;
+            }
+        }

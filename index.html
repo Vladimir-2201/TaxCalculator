@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="lib/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <script src="lib/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <title>Tax Calculator</title>
+  </head>
+
+  <body>
+    <header class="bg-white border-bottom mb-4">
+        <div class="container py-3 d-flex justify-content-between align-items-center">
+            <div class="fw-semibold">
+                💰 Tax Calculator
+            </div>
+
+            <div class="small-text text-muted">
+                НДС · НП · Комиссии
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div class="container py-4">
+            <div class="wrapper">
+                <h5 class="text-center mb-4">Я хочу рассчитать...</h5>
+
+                <!-- ВЕРХ: ввод сумм -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <p class="small-text">сколько надо выставить клиенту к оплате, если я хочу получить</p>
+
+                        <div class="input-group">
+                            <input id="netAmount" type="number" step="0.01" class="form-control" placeholder="Сумма">
+                            <span class="input-group-text">руб.</span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 divider">
+                        <p class="small-text">сумму, которую получу за вычетом налогов (на руки), если мне заплатят</p>
+
+                        <div class="input-group">
+                            <input id="grossAmount" type="number" step="0.01" class="form-control" placeholder="Сумма">
+                            <span class="input-group-text">руб.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ЦЕНТР: налоги -->
+                <div class="center-block mb-4">
+                    <p class="small-text mb-2">с учетом налогов:</p>
+
+                    <div class="mb-2 text-start">
+                        <label class="form-label small-text">Ставка НДС:</label>
+                        <select id="vat" class="form-select">
+                            <option selected disabled>выберите ставку</option>
+                            <option value="0">0%</option>
+                            <option value="5">5%</option>
+                            <option value="7">7%</option>
+                            <option value="10">10%</option>
+                            <option value="22">22%</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2 text-start">
+                        <label class="form-label small-text">Ставка НП:</label>
+                        <select id="np" class="form-select">
+                            <option selected disabled>выберите ставку</option>
+                            <option value="4">4%</option>
+                            <option value="6">6%</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-2 text-start">
+                        <label class="form-label small-text">Комиссия банка:</label>
+                        <div  class="input-group">
+                            <input id="fee" type="number" class="form-control" placeholder="0">
+                            <span class="input-group-text">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- НИЗ: расчёты -->
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <p class="small-text fw-semibold mb-1">Расчёт:</p>
+
+                        <ol class="small-text">
+                            <li>Сумма с комиссией банка = <span id="r1" class="result">—</span></li>
+                            <li>Сумма с НП = <span id="r2" class="result">—</span></li>
+                            <li>Сумма с НДС = <span id="r3" class="result">—</span></li>
+                        </ol>
+
+                        <p class="result">
+                            Надо предъявить к оплате клиенту <span id="rFinal">—</span> ₽
+                        </p>
+                    </div>
+
+                    <div class="col-md-6 divider">
+
+                        <p class="small-text fw-semibold mb-1">Расчёт:</p>
+
+                        <ol class="small-text">
+                            <li>Сумма без НДС = <span id="r4" class="result">—</span></li>
+                            <li>Сумма без НП = <span id="r5" class="result">—</span></li>
+                            <li>Сумма без комиссии банка = <span id="r6" class="result">—</span></li>
+                        </ol>
+
+                        <p class="result">На руки получится <span id="rFinal2">—</span> ₽</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white border-top mt-4">
+        <div class="container py-3 d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="small-text text-muted mb-2 mb-md-0">
+                © 2026 Tax Calculator
+            </div>
+            <div class="small-text text-muted text-center">
+                Все расчёты носят ознакомительный характер
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/decimal.js"></script>
+    <script src="js/script.js"></script>
+
+  </body>
+</html>
